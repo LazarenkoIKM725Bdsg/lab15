@@ -1,0 +1,72 @@
+#include <iostream>
+#include <windows.h>
+using namespace std;
+
+int main()
+{
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+
+    const int SIZE = 20;
+    int a[SIZE];
+
+    cout << "Введіть 20 цілих чисел:\n";
+    for (int i = 0; i < SIZE; i++)
+    {
+        cin >> a[i];
+    }
+
+    cout << "\nМасив a:\n";
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout << a[i] << " ";
+    }
+    cout << endl;
+
+    int b[SIZE];
+    int k = 0;
+
+    for (int i = 0; i < SIZE; i++)
+    {
+        if ((a[i] >= 10 && a[i] <= 99) || (a[i] <= -10 && a[i] >= -99))
+        {
+            b[k++] = a[i];
+        }
+    }
+
+    if (k == 0)
+    {
+        cout << "\nДвозначних чисел немає.\n";
+        return 0;
+    }
+
+    cout << "\nМасив b (двозначні числа):\n";
+    for (int i = 0; i < k; i++)
+    {
+        cout << b[i] << " ";
+    }
+    cout << endl;
+
+    int temp;
+    for (int i = 0; i < k - 1; i++)
+    {
+        for (int j = 0; j < k - i - 1; j++)
+        {
+            if (b[j] > b[j + 1])
+            {
+                temp = b[j];
+                b[j] = b[j + 1];
+                b[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "\nВідсортований масив b:\n";
+    for (int i = 0; i < k; i++)
+    {
+        cout << b[i] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
